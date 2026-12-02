@@ -26,7 +26,7 @@ const CAMERA_INDEX = 9999;
 const DEFAULT_LAYER = {
   type: 'rect', x: 0, y: 0, width: 100, height: 100,
   scale: 100, rotation: 0, opacity: 100, color: '#ffffff',
-  radius: 0, text: '', size: 24, font: 'Arial', fixed: false,
+  radius: 0, text: '', size: 24, font: 'Arial', align: 'center', fixed: false,
   ip: 0, op: null, d: '',
 };
 
@@ -971,12 +971,14 @@ function createShapeLayer(layer, channels, ind, totalFrames, fps, camInd) {
 function createTextLayer(layer, channels, ind, totalFrames, fps, camInd) {
   const size = layer.size || 24;
   const fontName = resolveFontName(layer);
+  const justifyMap = { left: 0, right: 1, center: 2 };
+  const j = justifyMap[String(layer.align || 'center').toLowerCase()] ?? 2;
 
   const makeDocState = (txt, hexColor) => ({
     s: size,
     f: fontName,
     t: String(txt).replace(/\r?\n/g, '\r'),
-    j: 2,
+    j,
     tr: 0,
     lh: size * 1.2,
     ls: 0,
