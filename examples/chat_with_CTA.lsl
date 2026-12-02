@@ -1,7 +1,7 @@
 -- ============================================================================
--- 💬 ПЕРЕПИСКА В МЕССЕНДЖЕРЕ · ALIGN = 'LEFT' + РЕАКЦИИ + CTA (LSL STUDIO)
+-- 💬 ПЕРЕПИСКА В МЕССЕНДЖЕРЕ · ВЕКТОРНЫЕ ГАЛОЧКИ (PATH) + ALIGN = 'LEFT'
 -- Формат: 540x960 (9:16), 60 fps, длительность 29.0 с
--- Требует поддержку свойства align ('left' | 'center' | 'right') в студии
+-- Архитектура: фон -> лента сообщений (AT <t> INSERT) -> CTA -> HUD в конце файла
 -- ============================================================================
 
 UPDATE composition SET width = 540, height = 960, fps = 60, duration = 29.0;
@@ -26,7 +26,7 @@ INSERT INTO layers (id, type, text, font, align, x, y, size, color, opacity) VAL
 -- 2. СРЕДНИЙ СЛОЙ: ДИНАМИЧЕСКАЯ ПЕРЕПИСКА ЧЕРЕЗ AT <t> INSERT
 -- ============================================================================
 
--- --- 1. Исходящее: Тревога [1.35 с] (баббл x: 140..508, левый край текста x = 164) ---
+-- --- 1. Исходящее: Тревога [1.35 с] ---
 AT 0.4 UPDATE layers SET text = 'Когда накрывает тревога...', color = '#0F172A' WHERE id = 'inp_txt';
 AT 1.2 UPDATE layers SET scale = 90 WHERE id = 'send_btn' WITH (duration = 0.12, ease = 'out');
 AT 1.32 UPDATE layers SET scale = 100 WHERE id = 'send_btn' WITH (duration = 0.15);
@@ -36,10 +36,13 @@ AT 1.35 INSERT INTO layers (id, type, x, y, width, height, color, radius, scale)
   ('m1_bg', 'rect', 324, 224, 368, 86, '#DBEAFE', 20, 94);
 AT 1.35 INSERT INTO layers (id, type, text, font, align, x, y, size, color) VALUES
   ('m1_txt', 'text', 'Когда накрывает тревога,\nя просто залипаю в телефон.', 'Rubik', 'left', 164, 206, 18, '#1E293B'),
-  ('m1_tm',  'text', '21:14 ✓✓', 'Rubik', 'right', 488, 256, 13, '#2563EB');
+  ('m1_tm',  'text', '21:14', 'Rubik', 'right', 488, 256, 13, '#64748B');
+AT 1.35 INSERT INTO layers (id, type, x, y, width, height, color, d) VALUES
+  ('m1_chk', 'path', 440, 251, 18, 11, '#64748B', 'M0 5.5 L4.2 9.8 L12.5 1.2 L11.2 0 L4.2 7.3 L1.3 4.2 Z M5.5 5.5 L9.7 9.8 L18 1.2 L16.7 0 L9.7 7.3 L6.8 4.2 Z');
 AT 1.35 UPDATE layers SET scale = 100 WHERE id = 'm1_bg' WITH (duration = 0.25, ease = [0.22, 1, 0.36, 1]);
+AT 1.80 UPDATE layers SET color = '#2563EB' WHERE id = 'm1_chk' WITH (duration = 0.2);
 
--- --- 2. Входящее: Ответ про Тревогу [3.5 с] (баббл x: 32..424, левый край текста x = 56) ---
+-- --- 2. Входящее: Ответ про Тревогу [3.5 с] + реакция 😰 1 [4.0 с] ---
 AT 2.1 UPDATE layers SET text = 'печатает...', color = '#2563EB' WHERE id = 'chat_stat';
 AT 3.5 UPDATE layers SET text = 'онлайн', color = '#16A34A' WHERE id = 'chat_stat';
 
@@ -57,7 +60,7 @@ AT 4.0 INSERT INTO layers (id, type, text, font, align, x, y, size, color, scale
 AT 4.0 UPDATE layers SET scale = 118 WHERE id IN ('m2_rx_bg', 'm2_rx_tx') WITH (duration = 0.2, ease = 'out');
 AT 4.2 UPDATE layers SET scale = 100 WHERE id IN ('m2_rx_bg', 'm2_rx_tx') WITH (duration = 0.18);
 
--- --- 3. Исходящее: Гнев [6.35 с] (баббл x: 156..508, левый край текста x = 180) ---
+-- --- 3. Исходящее: Гнев [6.35 с] ---
 AT 5.4 UPDATE layers SET text = 'А если срываюсь на близких?', color = '#0F172A' WHERE id = 'inp_txt';
 AT 6.2 UPDATE layers SET scale = 90 WHERE id = 'send_btn' WITH (duration = 0.12, ease = 'out');
 AT 6.32 UPDATE layers SET scale = 100 WHERE id = 'send_btn' WITH (duration = 0.15);
@@ -67,8 +70,11 @@ AT 6.35 INSERT INTO layers (id, type, x, y, width, height, color, radius, scale)
   ('m3_bg', 'rect', 332, 474, 352, 86, '#DBEAFE', 20, 94);
 AT 6.35 INSERT INTO layers (id, type, text, font, align, x, y, size, color) VALUES
   ('m3_txt', 'text', 'А если срываюсь на близких\nи начинаю резко спорить?', 'Rubik', 'left', 180, 456, 18, '#1E293B'),
-  ('m3_tm',  'text', '21:16 ✓✓', 'Rubik', 'right', 488, 506, 13, '#2563EB');
+  ('m3_tm',  'text', '21:16', 'Rubik', 'right', 488, 506, 13, '#64748B');
+AT 6.35 INSERT INTO layers (id, type, x, y, width, height, color, d) VALUES
+  ('m3_chk', 'path', 440, 501, 18, 11, '#64748B', 'M0 5.5 L4.2 9.8 L12.5 1.2 L11.2 0 L4.2 7.3 L1.3 4.2 Z M5.5 5.5 L9.7 9.8 L18 1.2 L16.7 0 L9.7 7.3 L6.8 4.2 Z');
 AT 6.35 UPDATE layers SET scale = 100 WHERE id = 'm3_bg' WITH (duration = 0.25, ease = [0.22, 1, 0.36, 1]);
+AT 6.80 UPDATE layers SET color = '#2563EB' WHERE id = 'm3_chk' WITH (duration = 0.2);
 
 -- --- 4. Входящее: Ответ про Гнев [8.5 с] + реакция 😠 1 [9.0 с] ---
 AT 7.1 UPDATE layers SET text = 'печатает...', color = '#2563EB' WHERE id = 'chat_stat';
@@ -98,9 +104,12 @@ AT 11.35 INSERT INTO layers (id, type, x, y, width, height, color, radius, scale
   ('m5_bg', 'rect', 328, 724, 360, 86, '#DBEAFE', 20, 94);
 AT 11.35 INSERT INTO layers (id, type, text, font, align, x, y, size, color) VALUES
   ('m5_txt', 'text', 'А когда становится грустно\nи я начинаю себя винить?', 'Rubik', 'left', 172, 706, 18, '#1E293B'),
-  ('m5_tm',  'text', '21:18 ✓✓', 'Rubik', 'right', 488, 756, 13, '#2563EB');
+  ('m5_tm',  'text', '21:18', 'Rubik', 'right', 488, 756, 13, '#64748B');
+AT 11.35 INSERT INTO layers (id, type, x, y, width, height, color, d) VALUES
+  ('m5_chk', 'path', 440, 751, 18, 11, '#64748B', 'M0 5.5 L4.2 9.8 L12.5 1.2 L11.2 0 L4.2 7.3 L1.3 4.2 Z M5.5 5.5 L9.7 9.8 L18 1.2 L16.7 0 L9.7 7.3 L6.8 4.2 Z');
 AT 11.35 UPDATE layers SET scale = 100 WHERE id = 'm5_bg' WITH (duration = 0.25, ease = [0.22, 1, 0.36, 1]);
 AT 11.4 UPDATE camera SET x = 270, y = 555, zoom = 1.0 WITH (duration = 0.8, ease = [0.22, 1, 0.36, 1]);
+AT 11.80 UPDATE layers SET color = '#2563EB' WHERE id = 'm5_chk' WITH (duration = 0.2);
 
 -- --- 6. Входящее: Грусть и Вина [13.6 с] + две реакции 😢 1 и 😔 1 ---
 AT 12.1 UPDATE layers SET text = 'печатает...', color = '#2563EB' WHERE id = 'chat_stat';
@@ -124,23 +133,24 @@ AT 14.3 UPDATE layers SET scale = 100 WHERE id IN ('m6_rx1_bg', 'm6_rx1_tx') WIT
 AT 14.3 INSERT INTO layers (id, type, x, y, width, height, color, radius, scale) VALUES
   ('m6_rx2_bg', 'rect', 164, 902, 68, 30, '#D1FAE5', 15, 60);
 AT 14.3 INSERT INTO layers (id, type, text, font, align, x, y, size, color, scale) VALUES
-  ('m6_rx2_tx', 'text', '😔 1', 'Rubik', 'center', 164, 907, 14, '#047857', 60);
+('m6_rx2_tx', 'text', '😔 1', 'Rubik', 'center', 164, 907, 14, '#047857', 60);
 AT 14.3 UPDATE layers SET scale = 118 WHERE id IN ('m6_rx2_bg', 'm6_rx2_tx') WITH (duration = 0.2, ease = 'out');
 AT 14.5 UPDATE layers SET scale = 100 WHERE id IN ('m6_rx2_bg', 'm6_rx2_tx') WITH (duration = 0.18);
-
 -- --- 7. Исходящее: Стыд [17.15 с] ---
 AT 16.2 UPDATE layers SET text = 'А если хочется спрятаться?', color = '#0F172A' WHERE id = 'inp_txt';
 AT 17.0 UPDATE layers SET scale = 90 WHERE id = 'send_btn' WITH (duration = 0.12, ease = 'out');
 AT 17.12 UPDATE layers SET scale = 100 WHERE id = 'send_btn' WITH (duration = 0.15);
 AT 17.12 UPDATE layers SET text = 'Сообщение...', color = '#94A3B8' WHERE id = 'inp_txt';
-
 AT 17.15 INSERT INTO layers (id, type, x, y, width, height, color, radius, scale) VALUES
-  ('m7_bg', 'rect', 344, 974, 328, 86, '#DBEAFE', 20, 94);
+('m7_bg', 'rect', 344, 974, 328, 86, '#DBEAFE', 20, 94);
 AT 17.15 INSERT INTO layers (id, type, text, font, align, x, y, size, color) VALUES
 ('m7_txt', 'text', 'А если хочется просто\nисчезнуть и спрятаться?', 'Rubik', 'left', 204, 956, 18, '#1E293B'),
-('m7_tm',  'text', '21:20 ✓✓', 'Rubik', 'right', 488, 1006, 13, '#2563EB');
+('m7_tm',  'text', '21:20', 'Rubik', 'right', 488, 1006, 13, '#64748B');
+AT 17.15 INSERT INTO layers (id, type, x, y, width, height, color, d) VALUES
+('m7_chk', 'path', 440, 1001, 18, 11, '#64748B', 'M0 5.5 L4.2 9.8 L12.5 1.2 L11.2 0 L4.2 7.3 L1.3 4.2 Z M5.5 5.5 L9.7 9.8 L18 1.2 L16.7 0 L9.7 7.3 L6.8 4.2 Z');
 AT 17.15 UPDATE layers SET scale = 100 WHERE id = 'm7_bg' WITH (duration = 0.25, ease = [0.22, 1, 0.36, 1]);
 AT 17.2 UPDATE camera SET x = 270, y = 825, zoom = 1.0 WITH (duration = 0.8, ease = [0.22, 1, 0.36, 1]);
+AT 17.60 UPDATE layers SET color = '#2563EB' WHERE id = 'm7_chk' WITH (duration = 0.2);
 -- --- 8. Входящее: Стыд [19.4 с] + реакция 🙈 1 [19.9 с] ---
 AT 17.9 UPDATE layers SET text = 'печатает...', color = '#2563EB' WHERE id = 'chat_stat';
 AT 19.4 UPDATE layers SET text = 'онлайн', color = '#16A34A' WHERE id = 'chat_stat';
@@ -166,9 +176,12 @@ AT 22.65 INSERT INTO layers (id, type, x, y, width, height, color, radius, scale
 ('m9_bg', 'rect', 338, 1222, 340, 66, '#DBEAFE', 20, 94);
 AT 22.65 INSERT INTO layers (id, type, text, font, align, x, y, size, color) VALUES
 ('m9_txt', 'text', 'Сохранил как шпаргалку 🙏', 'Rubik', 'left', 192, 1218, 18, '#1E293B'),
-('m9_tm',  'text', '21:21 ✓✓', 'Rubik', 'right', 488, 1242, 13, '#2563EB');
+('m9_tm',  'text', '21:21', 'Rubik', 'right', 488, 1242, 13, '#64748B');
+AT 22.65 INSERT INTO layers (id, type, x, y, width, height, color, d) VALUES
+('m9_chk', 'path', 440, 1237, 18, 11, '#64748B', 'M0 5.5 L4.2 9.8 L12.5 1.2 L11.2 0 L4.2 7.3 L1.3 4.2 Z M5.5 5.5 L9.7 9.8 L18 1.2 L16.7 0 L9.7 7.3 L6.8 4.2 Z');
 AT 22.65 UPDATE layers SET scale = 100 WHERE id = 'm9_bg' WITH (duration = 0.25, ease = [0.22, 1, 0.36, 1]);
 AT 22.7 UPDATE camera SET x = 270, y = 1020, zoom = 1.0 WITH (duration = 0.75, ease = [0.22, 1, 0.36, 1]);
+AT 23.10 UPDATE layers SET color = '#2563EB' WHERE id = 'm9_chk' WITH (duration = 0.2);
 -- --- 10. Финальное CTA-сообщение от «Между встречами» [25.0 с] ---
 AT 23.6 UPDATE layers SET text = 'печатает...', color = '#2563EB' WHERE id = 'chat_stat';
 AT 25.0 UPDATE layers SET text = 'онлайн', color = '#16A34A' WHERE id = 'chat_stat';
