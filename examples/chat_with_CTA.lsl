@@ -232,7 +232,7 @@ INSERT INTO layers (id, type, fixed, text, font, align, x, y, size, color, opaci
 ('sb_time',   'text', true, '21:21',           'Rubik', 'center', 48,  26,  14, '#0F172A', 100),
 ('sb_bat_tx', 'text', true, '94',              'Rubik', 'center', 494, 26,  10, '#FFFFFF', 100),
 ('hdr_cnt',   'text', true, '12',              'Rubik', 'center', 56,  87,  17, '#2563EB', 100),
-('ava_ini',   'text', true, 'МП',              'Rubik', 'center', 114, 87,  17, '#FFFFFF', 100),
+('ava_ini',   'text', true, 'МВ',              'Rubik', 'center', 114, 87,  17, '#FFFFFF', 100),
 ('chat_name', 'text', true, 'Между встречами', 'Rubik', 'left',   148, 76,  18, '#0F172A', 100),
 ('chat_stat', 'text', true, 'онлайн',          'Rubik', 'left',   148, 98,  14, '#16A34A', 100),
 ('inp_txt',   'text', true, 'Сообщение...',    'Rubik', 'left',   92,  917, 16, '#94A3B8', 100);
